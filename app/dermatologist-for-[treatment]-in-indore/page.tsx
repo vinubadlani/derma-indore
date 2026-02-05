@@ -11,12 +11,7 @@ interface PageProps {
   };
 }
 
-export async function generateStaticParams() {
-  const treatments = await getAllTreatments();
-  return treatments.map((treatment) => ({
-    treatment: treatment.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const treatmentName = slugToTitle(params.treatment);

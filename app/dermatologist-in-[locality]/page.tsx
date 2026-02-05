@@ -11,12 +11,7 @@ interface PageProps {
   };
 }
 
-export async function generateStaticParams() {
-  const localities = await getAllLocalities();
-  return localities.map((locality) => ({
-    locality: locality.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const localityName = slugToTitle(params.locality);

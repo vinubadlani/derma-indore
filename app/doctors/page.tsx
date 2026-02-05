@@ -3,9 +3,9 @@
 import { useState, useEffect } from 'react';
 import { getAllDoctors } from '@/lib/api';
 import { Doctor } from '@/types';
-import DoctorCard from '@/components/DoctorCard';
 import Pagination from '@/components/Pagination';
-import { Search, Star } from 'lucide-react';
+import { Search, Star, MapPin } from 'lucide-react';
+import Link from 'next/link';
 
 const ITEMS_PER_PAGE = 20;
 
@@ -130,13 +130,75 @@ export default function DoctorsPage() {
           </p>
         </div>
 
-        {/* Doctors Grid */}
+        {/* Doctors List */}
         {currentDoctors.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {currentDoctors.map((doctor) => (
-                <DoctorCard key={doctor.id} doctor={doctor} />
-              ))}
+            <div className="max-w-5xl mx-auto space-y-4 mb-8">
+              {currentDoctors.map((doctor, index) => {
+                const colors = [
+                  'bg-blue-500',
+                  'bg-purple-500',
+                  'bg-green-500',
+                  'bg-orange-500',
+                  'bg-pink-500',
+                ];
+                const colorClass = colors[index % colors.length];
+                const initials = doctor.name.split(' ').map(n => n[0]).join('').slice(0, 2);
+                const topTags = doctor.tags.slice(0, 3);
+
+                return (
+                  <div 
+                    key={doctor.id} 
+                    className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all border border-gray-100 overflow-hidden group"
+                  >
+                    <div className="flex items-center gap-4 p-4">
+                      {/* Avatar */}
+                      <div className={`w-16 h-16 rounded-full ${colorClass} flex items-center justify-center flex-shrink-0 shadow-md`}>
+                        <span className="text-white text-xl font-bold">{initials}</span>
+                      </div>
+
+                      {/* Doctor Info */}
+                      <div className="flex-1 min-w-0">
+                        <Link href={`/${doctor.slug}`}>
+                          <h3 className="text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors line-clamp-1">
+                            {doctor.name}
+                          </h3>
+                        </Link>
+                        <div className="flex items-center gap-2 text-sm text-gray-500 mb-1">
+                          <MapPin size={14} className="flex-shrink-0" />
+                          <span className="line-clamp-1">{doctor.locality}, Indore</span>
+                        </div>
+                        {topTags.length > 0 && (
+                          <div className="flex flex-wrap gap-1 mt-1">
+                            {topTags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="text-xs px-2 py-0.5 bg-blue-50 text-blue-600 rounded font-medium"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Rating */}
+                      <div className="flex items-center gap-2 px-3 py-2 bg-green-50 rounded-lg flex-shrink-0">
+                        <Star size={16} className="fill-green-600 text-green-600" />
+                        <span className="text-lg font-bold text-gray-900">{doctor.rating}</span>
+                      </div>
+
+                      {/* View Profile Button */}
+                      <Link 
+                        href={`/${doctor.slug}`}
+                        className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-all flex-shrink-0"
+                      >
+                        View Profile
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Pagination */}
