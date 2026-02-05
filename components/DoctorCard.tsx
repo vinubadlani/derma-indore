@@ -7,16 +7,16 @@ interface DoctorCardProps {
   doctor: Doctor;
 }
 
-const gradients = [
-  'gradient-avatar',
-  'gradient-avatar-alt',
-  'gradient-avatar-blue',
-  'gradient-avatar-green',
-  'gradient-avatar-orange',
+const colors = [
+  'bg-blue-500',
+  'bg-purple-500',
+  'bg-green-500',
+  'bg-orange-500',
+  'bg-pink-500',
 ];
 
 export default function DoctorCard({ doctor }: DoctorCardProps) {
-  const gradientClass = gradients[Math.abs(doctor.name.charCodeAt(0) % gradients.length)];
+  const colorClass = colors[Math.abs(doctor.name.charCodeAt(0) % colors.length)];
   const topTags = doctor.tags.slice(0, 3);
 
   const renderStars = (rating: number) => {
@@ -47,7 +47,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
       <div className="p-6">
         {/* Avatar and basic info */}
         <div className="flex items-start gap-4 mb-4">
-          <div className={`w-20 h-20 rounded-full ${gradientClass} flex items-center justify-center flex-shrink-0 shadow-lg`}>
+          <div className={`w-20 h-20 rounded-full ${colorClass} flex items-center justify-center flex-shrink-0 shadow-lg`}>
             <span className="text-white text-2xl font-bold">{getInitials(doctor.name)}</span>
           </div>
           <div className="flex-1 min-w-0">
@@ -66,7 +66,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
         {/* Rating */}
         <div className="mb-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 bg-gradient-to-r from-yellow-50 to-orange-50 px-3 py-1.5 rounded-lg">
+            <div className="flex items-center gap-2 bg-yellow-50 px-3 py-1.5 rounded-lg">
               <span className="text-2xl font-bold text-gray-900">{doctor.rating}</span>
               {renderStars(doctor.rating)}
             </div>
@@ -112,7 +112,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
         {/* Call Now button */}
         <a
           href={`tel:${doctor.phone}`}
-          className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold py-3.5 px-4 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all shadow-md hover:shadow-lg"
+          className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold py-3.5 px-4 rounded-xl hover:bg-blue-700 transition-all shadow-md hover:shadow-lg"
         >
           <Phone size={18} />
           <span>Call Now</span>

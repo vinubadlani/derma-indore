@@ -7,7 +7,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-md">
               <Cross className="text-white" size={24} />
             </div>
             <div>
